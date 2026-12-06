@@ -7,6 +7,7 @@ import streamlit as st
 
 st.set_page_config(page_title="UC Smart Service Planner", page_icon="🧭", layout="wide")
 SERVICES = [
+    {"id":"home_clean","name":"Full home / house cleaning","scope":"Whole-home or move-in/out cleaning; verify rooms, surfaces, furnishing status and exclusions in official listings.","alternative":"Routine daily cleaning may be better handled by regular household help."},
     {"id":"clean_deep","name":"Bathroom / kitchen deep cleaning","scope":"Deep cleaning; verify exact room and surface inclusions.","alternative":"Daily chores may be better handled by regular help."},
     {"id":"sofa","name":"Sofa / mattress cleaning","scope":"Specialised fabric cleaning; verify material suitability.","alternative":"Simple dusting does not require a professional."},
     {"id":"ac","name":"AC servicing","scope":"Maintenance / inspection; repair may be a separate service.","alternative":"Use brand warranty service when covered."},
