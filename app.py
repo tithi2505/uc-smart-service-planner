@@ -167,14 +167,14 @@ if st.session_state.get("planner_version")!="1.2":
     st.session_state.generation_error=""
     st.session_state.attempts=[]
     st.session_state.successes=0
-    st.session_state.pop("feedback",None)
+    st.session_state.pop("test_feedback_payload",None)
 
 st.caption("Planner build 1.2 · Contextual discovery")
 if st.button("Generate my AI service plan",type="primary",use_container_width=True,disabled=st.session_state.calls>=4 or st.session_state.successes>=2):
     st.session_state.generation_error=""
     st.session_state.attempts=[]
     st.session_state.plan=None
-    st.session_state.pop("feedback",None)
+    st.session_state.pop("test_feedback_payload",None)
     if not needs and not details.strip() and occasion in ("Routine upkeep","Just exploring"):
         st.session_state.generation_error="Select a potential need or explain your situation so the AI does not invent one."
     elif not key():
@@ -255,7 +255,7 @@ if submit:
         st.warning("Please answer all five evaluation questions.")
     else:
         p=st.session_state.plan
-        st.session_state.feedback={"build":"1.2","model":p["model"],"baseline_consider_uc":p["baseline"],"relevance_1_to_5":relevance,"clear_next_step":clarity,"discovered_new_category":discovered,"consider_uc_after_plan":consider,"next_action":action,"comment":comment,"ai_plan_seen":True,"suggested_categories":[CATALOG[r["service_id"]]["name"] for r in p["result"]["recommendations"]],"date":date.today().isoformat()}
-if "feedback" in st.session_state:
-    st.download_button("Download user test feedback",json.dumps(st.session_state.feedback,indent=2),"uc_mvp_feedback.json","application/json")
+        st.session_state.test_feedback_payload={"build":"1.2","model":p["model"],"baseline_consider_uc":p["baseline"],"relevance_1_to_5":relevance,"clear_next_step":clarity,"discovered_new_category":discovered,"consider_uc_after_plan":consider,"next_action":action,"comment":comment,"ai_plan_seen":True,"suggested_categories":[CATALOG[r["service_id"]]["name"] for r in p["result"]["recommendations"]],"date":date.today().isoformat()}
+if "test_feedback_payload" in st.session_state:
+    st.download_button("Download user test feedback",json.dumps(st.session_state.test_feedback_payload,indent=2),"uc_mvp_feedback.json","application/json")
 st.caption("Independent student research prototype, not affiliated with Urban Company. AI outputs are not verified service listings.")
