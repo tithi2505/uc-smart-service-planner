@@ -40,7 +40,7 @@ with left:
     occasion=st.selectbox("What prompted you to think about services?",["Routine upkeep","Hosting / upcoming event","Moving in / out","Seasonal preparation","A problem or breakdown","Just exploring"])
 with right:
     when=st.selectbox("When might you need help?",["Not sure","Within 1–2 weeks","Within a month","Within 1–3 months"])
-    provider=st.selectbox("Existing alternative?",["None / not sure","Trusted local or society provider","Brand warranty or AMC","Prefer doing it myself"])
+    provider=st.selectbox("Existing alternative?",["None / not sure","Trusted local or society provider","Brand warranty or AMC","Prefer doing it myself","Regular maid / household help","Preferred salon / stylist / therapist","Manufacturer service centre (without warranty or AMC)","Another online service platform","Independent professional previously used","Other / multiple providers (describe below)"],help="Choose your main alternative for the upcoming need. If you use multiple providers, explain which services they handle in the description.")
     priority=st.selectbox("What is most important?",["Relevant discovery","Clear service scope","Convenience","Trusted provider","No unnecessary expense"])
 details=st.text_area("Describe your situation in your own words (no identifying information)",max_chars=400,placeholder="Example: Guests are coming in three weeks. The sofa has stains and the guest bathroom has buildup. My regular help handles daily cleaning.")
 baseline=st.radio("Before seeing a plan, would you consider checking UC for your next service need?",["Yes","No","Not sure"],index=None,horizontal=True)
